@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Question for You </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 6s infinite;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            background: white;
+            padding: 60px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        h1 {
+            color: #e63946;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .message {
+            font-size: 1.3em;
+            color: #333;
+            margin: 20px 0 10px 0;
+            line-height: 1.6;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.4);
+        }
+
+        .no-btn {
+            background: #ddd;
+            color: #666;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .no-btn:hover {
+            background: #ccc;
+        }
+
+        .celebration {
+            display: none;
+            animation: celebrate 0.5s ease-out;
+        }
+
+        @keyframes celebrate {
+            0% {
+                transform: scale(0);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .celebration h2 {
+            color: #e63946;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .celebration p {
+            font-size: 1.3em;
+            color: #555;
+            margin: 20px 0;
+        }
+
+        .emoji {
+            font-size: 4em;
+            margin: 20px 0;
+            display: inline-block;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="heartsContainer"></div>
+
+    <div class="container">
+        <div id="question">
+            <h1>Hey! </h1>
+            <div class="message">
+                I've been thinking about this for a while, and Valentine's Day seems like the perfect time to ask...
+                <br><br>
+                <div style="margin-top: 20px;">
+                    <strong>Will you be my Valentine?</strong>
+                </div>
+            </div>
+            <div class="buttons">
+                <button class="yes-btn" onclick="handleYes()">Yes! (˶ᵔ ᵕ ᵔ˶)</button>
+                <button class="no-btn" id="noBtn" onclick="handleNo()">No</button>
+            </div>
+        </div>
+
+        <div id="celebration" class="celebration hidden">
+            <div class="emoji">🎉</div>
+            <h2>You made my day!</h2>
+            <p>I had faith in you fr!</p>
+            <p>Can't wait to spend valentines day yapping with you hehe </p>
+            <p>(If you're not busy) </p>
+            <div class="emoji">😁</div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            document.getElementById('heartsContainer').appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 6000);
+        }
+
+        setInterval(createHeart, 300);
+
+        function handleYes() {
+            document.getElementById('question').classList.add('hidden');
+            document.getElementById('celebration').style.display = 'block';
+            
+            // Create extra hearts
+            for (let i = 0; i < 30; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        }
+
+        let noBtnSize = 1;
+        let currentCorner = 0;
+        let canMove = true;
+        const corners = [
+            { name: 'top-left', x: '20px', y: '20px' },
+            { name: 'bottom-left', x: '20px', y: 'calc(100vh - 80px)' },
+            { name: 'bottom-right', x: 'calc(100vw - 140px)', y: 'calc(100vh - 80px)' },
+            { name: 'top-right', x: 'calc(100vw - 140px)', y: '20px' }
+        ];
+        
+        function moveNoButton() {
+            if (!canMove) return;
+            
+            const noBtn = document.getElementById('noBtn');
+            
+            // Move to next corner
+            const corner = corners[currentCorner];
+            currentCorner = (currentCorner + 1) % corners.length;
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = corner.x;
+            noBtn.style.top = corner.y;
+            
+            // Make Yes button bigger but keep it within card
+            const yesBtn = document.querySelector('.yes-btn');
+            const container = document.querySelector('.container');
+            noBtnSize += 0.15;
+            
+            // Calculate max scale to fit within container
+            const containerWidth = container.offsetWidth - 80; // padding
+            const btnOriginalWidth = 140; // approximate button width
+            const maxScale = containerWidth / btnOriginalWidth;
+            
+            const finalScale = Math.min(noBtnSize, maxScale);
+            yesBtn.style.transform = `scale(${finalScale})`;
+            
+            // Shrink No button slightly
+            const noSize = Math.max(0.5, 1 - (noBtnSize - 1) * 0.6);
+            noBtn.style.transform = `scale(${noSize})`;
+            
+            // Prevent moving again for 500ms
+            canMove = false;
+            setTimeout(() => {
+                canMove = true;
+            }, 500);
+        }
+
+        function handleNo() {
+            moveNoButton();
+        }
+        
+        // Detect when mouse gets close to No button
+        document.addEventListener('mousemove', (e) => {
+            const noBtn = document.getElementById('noBtn');
+            if (!noBtn || document.getElementById('celebration').style.display === 'block') return;
+            
+            const rect = noBtn.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            
+            const distance = Math.sqrt(
+                Math.pow(e.clientX - centerX, 2) + 
+                Math.pow(e.clientY - centerY, 2)
+            );
+            
+            // If mouse is within 100px of the button, move it
+            if (distance < 100) {
+                moveNoButton();
+            }
+        });
+    </script>
+</body>
+</html>
